@@ -1,0 +1,68 @@
+Problem Statement:
+The system will allow users to apply for diﬀerent programs and follow their 
+progress. The goal of e-services for agricultural and government schemes is to 
+provide information about the services or schemes available to farmers, as well as 
+applications for each service. The agricultural Screening Guidance uses easily 
+accessible site data to generate site-speciﬁc screening values for chosen pollutants 
+and exposure pathways using simple, standardized calculations. Agro-Web-App is 
+a smartphone app designed with farmers in mind as well as the average person 
+who wishes to cultivate veggies for their daily needs. It provides a farmer with the 
+complete crop, pesticide, and insecticide information.
+It keeps a farmer up to date on all crop, pesticide, and insecticide information, as 
+well as ﬁnancial information. It gives extensive instructions on which crops to plant 
+during which seasons and which crops are most suited to the farmer's location.
+System Modules:
+Project Title Farmer Government Aided Schemes
+Technologies  HTML, CSS, JS, and FireBase
+Domain Agriculture
+Project Diﬃculties levelMedium
+ADMIN
+ADMIN
+USER
+Project Evaluation metrics:
+Code: 
+Database: 
+Logging: ADMIN
+USER
+Login
+Post Crop Details
+Post Govt Schemes
+Approve Farmer Scheme request
+Register
+Login
+View Crop Details
+View Govt Schemes
+Apply for govt schemes
+View status
+You are supposed to write a code in a modular fashion
+Safe: It can be used without causing harm.
+Testable: It can be tested at the code level.
+Maintainable: It can be maintained, even as your codebase grows.
+Portable: It works the same in every environment (operating system) 
+You have to maintain your code on GitHub.
+You have to keep your GitHub repo public so that anyone can check your code. 
+Proper readme ﬁle you have to maintain for any project development. 
+You should include basic workﬂow and execution of the entire project in the 
+readme ﬁle on GitHub 
+Follow the coding standards.
+You are supposed to use FireBase.
+Logging is a must for every action performed by your code, use the JavaScript 
+Deployment: 
+Solutions Design: 
+System Architecture: 
+Optimization of solutions: 
+Submission requirements: 
+Project code:
+You have to submit your code to the GitHub repo and you have to share the repo 
+link at ﬁnal submission of your project. 
+Detail project report:
+You have to create a detailed project report and submit that document as per the 
+given sample. or python logging library for this. 
+You can host your model in the cloud platform, edge devices, or maybe local, 
+but with a proper justiﬁcation of your system design. 
+You have to submit complete solution design strategies in LLD document 
+You have to submit a system architecture design in your wireframe document 
+and architecture document. 
+Try to optimize your solution on code level, architecture level, and mention all 
+of these things in your ﬁnal submission. 
+Mention your test cases for your project.

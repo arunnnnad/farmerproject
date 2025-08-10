@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Farmer Government Aided Schemes</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="data:image/png;base64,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" alt="Farmer Logo">
+                <h1>Farmer Government Aided Schemes</h1>
+            </div>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#schemes" class="nav-link">Schemes</a></li>
+                    <li><a href="#crops" class="nav-link">Crops</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button id="loginBtn" class="btn">Login</button>
+                <button id="registerBtn" class="btn">Register</button>
+                <button id="logoutBtn" class="btn hidden">Logout</button>
+                <span id="userDisplayName" class="hidden"></span>
+            </div>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Auth Modal -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="loginForm" class="auth-form">
+                    <h2>Login</h2>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password">
+                    </div>
+                    <div class="user-type">
+                        <label>Login as:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="userRadio" name="userType" value="user" checked>
+                            <label for="userRadio">Farmer</label>
+                            <input type="radio" id="adminRadio" name="userType" value="admin">
+                            <label for="adminRadio">Admin</label>
+                        </div>
+                    </div>
+                    <button id="loginSubmit" class="btn">Login</button>
+                    <p>Don't have an account? <a href="#" id="switchToRegister">Register here</a></p>
+                </div>
+                <div id="registerForm" class="auth-form hidden">
+                    <h2>Register</h2>
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Phone Number</label>
+                        <input type="tel" id="registerPhone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerAddress">Address</label>
+                        <textarea id="registerAddress" placeholder="Enter your address"></textarea>
+                    </div>
+                    <button id="registerSubmit" class="btn">Register</button>
+                    <p>Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Supporting Indian Farmers</h1>
+                    <p>Access government schemes designed to empower farmers and enhance agricultural productivity</p>
+                    <button class="btn cta-btn">Explore Schemes</button>
+                </div>
+            </div>
+            <div class="highlights-container">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Financial Assistance</h3>
+                    <p>Get direct financial support through various government schemes</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>Modern Equipment</h3>
+                    <p>Subsidy on agricultural equipment and modern farming technology</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Crop Guidance</h3>
+                    <p>Expert advice on crop selection based on soil and climate conditions</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Insurance Protection</h3>
+                    <p>Crop insurance schemes to protect against natural disasters</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">About Initiative</h2>
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="https://media.istockphoto.com/id/990892396/photo/indian-farmer-holding-crop-plant-in-his-wheat-field.jpg?s=612x612&w=0&k=20&c=je5zLlBPEeFplzaSAg_hLryRy2r9AiajSBV_2dd3u_A=" alt="Farmers Support">
+                </div>
+                <div class="about-content">
+                    <h3>Empowering Farmers Across India</h3>
+                    <p>Our platform connects farmers with government schemes designed to provide support, enhance agricultural productivity, and improve livelihoods. We aim to simplify the process of accessing these schemes and ensure that all eligible farmers can benefit from them.</p>
+                    <p>Through our user-friendly interface, farmers can:</p>
+                    <ul>
+                        <li>View available government schemes</li>
+                        <li>Check eligibility criteria</li>
+                        <li>Apply online for schemes</li>
+                        <li>Track application status</li>
+                        <li>Access crop information and guidance</li>
+                    </ul>
+                    <button class="btn">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Government Schemes Section -->
+        <section id="schemes" class="section">
+            <h2 class="section-title">Government Schemes</h2>
+            <div class="schemes-controls" id="schemesControls">
+                <input type="text" id="schemeSearch" placeholder="Search schemes...">
+                <select id="schemeFilter">
+                    <option value="all">All Categories</option>
+                    <option value="financial">Financial Support</option>
+                    <option value="irrigation">Irrigation</option>
+                    <option value="insurance">Insurance</option>
+                    <option value="equipment">Equipment</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="admin-controls hidden" id="adminSchemeControls">
+                <button id="addSchemeBtn" class="btn admin-btn"><i class="fas fa-plus"></i> Add New Scheme</button>
+            </div>
+            <div id="schemesContainer" class="schemes-container">
+                <!-- Schemes will be loaded dynamically -->
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <h3>PM Kisan Samman Nidhi</h3>
+                        <span class="scheme-category financial">Financial Support</span>
+                    </div>
+                    <div class="scheme-content">
+                        <p>Provides income support of ₹6,000 per year to all land-holding farmer families.</p>
+                        <div class="scheme-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Eligibility:</span>
+                                <span class="detail-value">All landholding farmers</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Benefits:</span>
+                                <span class="detail-value">₹6,000 per year in three equal installments</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scheme-footer">
+                        <button class="btn scheme-btn view-details-btn">View Details</button>
+                        <button class="btn scheme-btn apply-btn">Apply Now</button>
+                    </div>
+                </div>
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <h3>Pradhan Mantri Fasal Bima Yojana</h3>
+                        <span class="scheme-category insurance">Insurance</span>
+                    </div>
+                    <div class="scheme-content">
+                        <p>Provides insurance coverage and financial support to farmers in case of crop failure.</p>
+                        <div class="scheme-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Eligibility:</span>
+                                <span class="detail-value">All farmers growing notified crops</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Benefits:</span>
+                                <span class="detail-value">Insurance against crop loss due to natural calamities</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scheme-footer">
+                        <button class="btn scheme-btn view-details-btn">View Details</button>
+                        <button class="btn scheme-btn apply-btn">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crop Information Section -->
+        <section id="crops" class="section">
+            <h2 class="section-title">Crop Information</h2>
+            <div class="crops-controls">
+                <input type="text" id="cropSearch" placeholder="Search crops...">
+                <select id="seasonFilter">
+                    <option value="all">All Seasons</option>
+                    <option value="kharif">Kharif</option>
+                    <option value="rabi">Rabi</option>
+                    <option value="zaid">Zaid</option>
+                </select>
+            </div>
+            <div class="admin-controls hidden" id="adminCropControls">
+                <button id="addCropBtn" class="btn admin-btn"><i class="fas fa-plus"></i> Add New Crop</button>
+            </div>
+            <div id="cropsContainer" class="crops-container">
+                <!-- Crops will be loaded dynamically -->
+                <div class="crop-card">
+                    <div class="crop-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCXrvmwPFUV6xPKxeAcnimNfv0FBnKnRR6aA&s" alt="Wheat">
+                    </div>
+                    <div class="crop-content">
+                        <h3>Wheat</h3>
+                        <div class="crop-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Season:</span>
+                                <span class="detail-value">Rabi (Winter)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">120-150 days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Soil Type:</span>
+                                <span class="detail-value">Loam and Clay Loam</span>
+                            </div>
+                        </div>
+                        <button class="btn crop-btn">View Details</button>
+                    </div>
+                </div>
+                <div class="crop-card">
+                    <div class="crop-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGugWWDm01BiWlhJlef3hM4lm4GjudP3MkFA&s" alt="Rice">
+                    </div>
+                    <div class="crop-content">
+                        <h3>Rice</h3>
+                        <div class="crop-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Season:</span>
+                                <span class="detail-value">Kharif (Monsoon)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Duration:</span>
+                                <span class="detail-value">90-150 days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Soil Type:</span>
+                                <span class="detail-value">Clay and Alluvial</span>
+                            </div>
+                        </div>
+                        <button class="btn crop-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Dashboard (visible only when logged in as farmer) -->
+        <section id="userDashboard" class="section hidden">
+            <h2 class="section-title">Farmer Dashboard</h2>
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="applications">My Applications</button>
+                <button class="tab-btn" data-tab="profile">My Profile</button>
+            </div>
+            <div id="applicationsTab" class="dashboard-tab active">
+                <h3>My Scheme Applications</h3>
+                <div id="applicationsContainer" class="applications-container">
+                    <!-- Applications will be loaded dynamically -->
+                </div>
+            </div>
+            <div id="profileTab" class="dashboard-tab">
+                <h3>My Profile</h3>
+                <div class="profile-container">
+                    <div class="profile-info">
+                        <div class="profile-field">
+                            <span class="field-label">Name:</span>
+                            <span id="profileName" class="field-value"></span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="field-label">Email:</span>
+                            <span id="profileEmail" class="field-value"></span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="field-label">Phone:</span>
+                            <span id="profilePhone" class="field-value"></span>
+                        </div>
+                        <div class="profile-field">
+                            <span class="field-label">Address:</span>
+                            <span id="profileAddress" class="field-value"></span>
+                        </div>
+                    </div>
+                    <button id="editProfileBtn" class="btn">Edit Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard (visible only when logged in as admin) -->
+        <section id="adminDashboard" class="section hidden">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="pending">Pending Applications</button>
+                <button class="tab-btn" data-tab="manage-schemes">Manage Schemes</button>
+                <button class="tab-btn" data-tab="manage-crops">Manage Crops</button>
+            </div>
+            <div id="pendingTab" class="dashboard-tab active">
+                <h3>Pending Applications</h3>
+                <div id="pendingApplicationsContainer" class="applications-container">
+                    <!-- Pending applications will be loaded dynamically -->
+                </div>
+            </div>
+            <div id="manageSchemesTab" class="dashboard-tab">
+                <h3>Manage Government Schemes</h3>
+                <button id="adminAddSchemeBtn" class="btn admin-btn"><i class="fas fa-plus"></i> Add New Scheme</button>
+                <div id="adminSchemesContainer" class="admin-container">
+                    <!-- Schemes management will be loaded dynamically -->
+                </div>
+            </div>
+            <div id="manageCropsTab" class="dashboard-tab">
+                <h3>Manage Crop Information</h3>
+                <button id="adminAddCropBtn" class="btn admin-btn"><i class="fas fa-plus"></i> Add New Crop</button>
+                <div id="adminCropsContainer" class="admin-container">
+                    <!-- Crops management will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions or need assistance with government schemes? Our team is here to help!</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Ministry of Agriculture & Farmers Welfare<br>Krishi Bhawan, New Delhi - 110001</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <p>+91 11 2338 2629</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="82f1f7f2f2edf0f6c2e4e3f0efe7f0f1e1eae7efe7f1ace5edf4acebec">[email&#160;protected]</a></p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" placeholder="Enter subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" placeholder="Enter your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scheme Application Modal -->
+        <div id="schemeModal" class="modal">
+            <div class="modal-content large-modal">
+                <span class="close-modal">&times;</span>
+                <div id="schemeDetails" class="scheme-modal-content">
+                    <h2 id="schemeModalTitle">Scheme Details</h2>
+                    <div id="schemeModalContent">
+                        <!-- Scheme details will be loaded dynamically -->
+                    </div>
+                </div>
+                <div id="schemeApplicationForm" class="scheme-application-form hidden">
+                    <h3>Apply for Scheme</h3>
+                    <form id="applicationForm">
+                        <div class="form-group">
+                            <label for="applicantName">Full Name</label>
+                            <input type="text" id="applicantName" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="applicantAadhaar">Aadhaar Number</label>
+                            <input type="text" id="applicantAadhaar" placeholder="Enter your 12-digit Aadhaar number">
+                        </div>
+                        <div class="form-group">
+                            <label for="landDetails">Land Details</label>
+                            <textarea id="landDetails" placeholder="Enter your land details"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="bankAccount">Bank Account Number</label>
+                            <input type="text" id="bankAccount" placeholder="Enter your bank account number">
+                        </div>
+                        <div class="form-group">
+                            <label for="ifscCode">IFSC Code</label>
+                            <input type="text" id="ifscCode" placeholder="Enter your bank IFSC code">
+                        </div>
+                        <div class="form-group">
+                            <label for="documentUpload">Upload Documents</label>
+                            <input type="file" id="documentUpload" multiple>
+                            <p class="form-help">Upload relevant documents (Land records, ID proof, etc.)</p>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="termsAgree">
+                            <label for="termsAgree">I agree that all information provided is correct to the best of my knowledge</label>
+                        </div>
+                        <button type="submit" class="btn">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Scheme Modal (Admin Only) -->
+        <div id="adminSchemeModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="adminSchemeForm" class="admin-form">
+                    <h2 id="adminSchemeFormTitle">Add New Scheme</h2>
+                    <form id="schemeForm">
+                        <div class="form-group">
+                            <label for="schemeName">Scheme Name</label>
+                            <input type="text" id="schemeName" placeholder="Enter scheme name">
+                        </div>
+                        <div class="form-group">
+                            <label for="schemeCategory">Category</label>
+                            <select id="schemeCategory">
+                                <option value="financial">Financial Support</option>
+                                <option value="irrigation">Irrigation</option>
+                                <option value="insurance">Insurance</option>
+                                <option value="equipment">Equipment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="schemeDescription">Description</label>
+                            <textarea id="schemeDescription" placeholder="Enter scheme description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="schemeEligibility">Eligibility Criteria</label>
+                            <textarea id="schemeEligibility" placeholder="Enter eligibility criteria"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="schemeBenefits">Benefits</label>
+                            <textarea id="schemeBenefits" placeholder="Enter scheme benefits"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="schemeDocuments">Required Documents</label>
+                            <textarea id="schemeDocuments" placeholder="Enter required documents"></textarea>
+                        </div>
+                        <button type="submit" class="btn" id="saveSchemeBtn">Save Scheme</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Crop Modal (Admin Only) -->
+        <div id="adminCropModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="adminCropForm" class="admin-form">
+                    <h2 id="adminCropFormTitle">Add New Crop</h2>
+                    <form id="cropForm">
+                        <div class="form-group">
+                            <label for="cropName">Crop Name</label>
+                            <input type="text" id="cropName" placeholder="Enter crop name">
+                        </div>
+                        <div class="form-group">
+                            <label for="cropSeason">Season</label>
+                            <select id="cropSeason">
+                                <option value="kharif">Kharif (Monsoon)</option>
+                                <option value="rabi">Rabi (Winter)</option>
+                                <option value="zaid">Zaid (Summer)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cropDuration">Duration (days)</label>
+                            <input type="text" id="cropDuration" placeholder="Enter crop duration">
+                        </div>
+                        <div class="form-group">
+                            <label for="cropSoilType">Suitable Soil Type</label>
+                            <input type="text" id="cropSoilType" placeholder="Enter suitable soil type">
+                        </div>
+                        <div class="form-group">
+                            <label for="cropWaterRequirement">Water Requirement</label>
+                            <input type="text" id="cropWaterRequirement" placeholder="Enter water requirement">
+                        </div>
+                        <div class="form-group">
+                            <label for="cropFertilizerRequirement">Fertilizer Requirement</label>
+                            <textarea id="cropFertilizerRequirement" placeholder="Enter fertilizer requirement"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="cropImage">Crop Image URL</label>
+                            <input type="text" id="cropImage" placeholder="Enter image URL">
+                        </div>
+                        <div class="form-group">
+                            <label for="cropDescription">Description</label>
+                            <textarea id="cropDescription" placeholder="Enter crop description"></textarea>
+                        </div>
+                        <button type="submit" class="btn" id="saveCropBtn">Save Crop</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Farmer Government Aided Schemes</h3>
+                <p>A platform connecting farmers with government support programs to enhance agricultural productivity and improve livelihoods.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#schemes">Schemes</a></li>
+                    <li><a href="#crops">Crops</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Important Links</h3>
+                <ul>
+                    <li><a href="https://agriculture.gov.in/" target="_blank">Ministry of Agriculture</a></li>
+                    <li><a href="https://pmkisan.gov.in/" target="_blank">PM Kisan Portal</a></li>
+                    <li><a href="https://www.nabard.org/" target="_blank">NABARD</a></li>
+                    <li><a href="https://farmer.gov.in/" target="_blank">Farmers Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Subscribe to Newsletter</h3>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn">Subscribe</button>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Farmer Government Aided Schemes. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="./script.js"></script>
+    <script type="module" src="./firebase-config.js"></script>
+</body>
+
+</html>
